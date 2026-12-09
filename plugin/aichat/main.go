@@ -134,7 +134,7 @@ func init() {
 						Status:  rsp.Status,
 						Data:    json.RawMessage(rsp.Data.Raw),
 						Message: rsp.Message,
-						Wording: rsp.Wording,
+						Wording: "Tool call reply; " + rsp.Wording,
 						RetCode: rsp.RetCode,
 					})
 				}
