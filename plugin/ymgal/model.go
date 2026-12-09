@@ -144,9 +144,10 @@ func initPageNumber() (maxCgPageNumber, maxEmoticonPageNumber int, err error) {
 
 func getPicID(pageNumber int, pictureType string) error {
 	var picURL string
-	if pictureType == cgType {
+	switch pictureType {
+	case cgType:
 		picURL = cgURL + strconv.Itoa(pageNumber)
-	} else if pictureType == emoticonType {
+	case emoticonType:
 		picURL = emoticonURL + strconv.Itoa(pageNumber)
 	}
 	doc, err := htmlquery.LoadURL(picURL)
@@ -157,9 +158,10 @@ func getPicID(pageNumber int, pictureType string) error {
 	for i := 0; i < len(list); i++ {
 		re := regexp.MustCompile(reNumber)
 		picID := re.FindString(list[i].Attr[0].Val)
-		if pictureType == cgType {
+		switch pictureType {
+		case cgType:
 			cgIDList = append(cgIDList, picID)
-		} else if pictureType == emoticonType {
+		case emoticonType:
 			emoticonIDList = append(emoticonIDList, picID)
 		}
 	}

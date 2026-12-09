@@ -98,15 +98,15 @@ func init() {
 		}
 
 		var sb strings.Builder
-		sb.WriteString(fmt.Sprintf("🔎 根据关键词“%s”找到 %d 只猪猪：\n", keyword, len(results)))
+		fmt.Fprintf(&sb, "🔎 根据关键词“%s”找到 %d 只猪猪：\n", keyword, len(results))
 
 		maxShow := 10
 		for i, p := range results {
 			if i >= maxShow {
-				sb.WriteString(fmt.Sprintf("\n...等共 %d 条结果", len(results)))
+				fmt.Fprintf(&sb, "\n...等共 %d 条结果", len(results))
 				break
 			}
-			sb.WriteString(fmt.Sprintf("%d: %s (ID: %s)\n", i+1, p.Title, p.ID))
+			fmt.Fprintf(&sb, "%d: %s (ID: %s)\n", i+1, p.Title, p.ID)
 		}
 
 		sb.WriteString("\n为您返回第一个猪猪：\n💡 提示：输入“猪猪id [id]”可精确获取")

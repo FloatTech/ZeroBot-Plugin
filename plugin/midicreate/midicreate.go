@@ -155,7 +155,8 @@ func init() {
 							)
 						}
 						// 统计分数
-						if mode == 0 {
+						switch mode {
+						case 0:
 							switch errorCount {
 							case 0:
 								score[c.Event.UserID] += 1.0
@@ -164,7 +165,7 @@ func init() {
 							case 2:
 								score[c.Event.UserID] += 0.2
 							}
-						} else if mode == 1 {
+						case 1:
 							if errorCount != maxErrorCount {
 								score[c.Event.UserID] += 1.0
 							}

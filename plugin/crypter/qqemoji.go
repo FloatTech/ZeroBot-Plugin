@@ -39,9 +39,10 @@ func encodeQQEmoji(text string) message.Message {
 func decodeQQEmoji(faceIDs []int) string {
 	var bin strings.Builder
 	for _, id := range faceIDs {
-		if id == emojiZeroID {
+		switch id {
+		case emojiZeroID:
 			bin.WriteByte('0')
-		} else if id == emojiOneID {
+		case emojiOneID:
 			bin.WriteByte('1')
 		}
 	}

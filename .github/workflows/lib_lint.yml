@@ -43,9 +43,9 @@ jobs:
           go mod tidy
 
       - name: Run Lint
-        uses: golangci/golangci-lint-action@master
+        uses: golangci/golangci-lint-action@v9
         with:
-          version: latest
+          version: v2.16.0
           install-mode: goinstall
 
       - name: Commit back

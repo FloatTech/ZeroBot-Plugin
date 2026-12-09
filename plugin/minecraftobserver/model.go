@@ -107,7 +107,7 @@ func (ss *serverStatus) generateServerStatusMsg() (msg string, iconBase64 string
 		msgBuilder.WriteString("Ping延迟：超时\n")
 	} else {
 		msgBuilder.WriteString("Ping延迟：")
-		msgBuilder.WriteString(fmt.Sprintf("%d 毫秒\n", ss.PingDelay))
+		fmt.Fprintf(&msgBuilder, "%d 毫秒\n", ss.PingDelay)
 		msgBuilder.WriteString("在线人数：")
 		msgBuilder.WriteString(ss.Players)
 	}
@@ -222,28 +222,28 @@ func formatSubStatusChangeText(oldStatus, newStatus *serverStatus) string {
 	// 变更通知
 	msgBuilder.WriteString("[Minecraft服务器状态变更通知]\n")
 	// 地址
-	msgBuilder.WriteString(fmt.Sprintf("服务器地址: %v\n", oldStatus.ServerAddr))
+	fmt.Fprintf(&msgBuilder, "服务器地址: %v\n", oldStatus.ServerAddr)
 	// 描述
 	if oldStatus.Description != newStatus.Description {
 		msgBuilder.WriteString("\n-----[描述变更]-----\n")
-		msgBuilder.WriteString(fmt.Sprintf("[旧]\n%v\n", oldStatus.Description))
-		msgBuilder.WriteString(fmt.Sprintf("[新]\n%v\n", newStatus.Description))
+		fmt.Fprintf(&msgBuilder, "[旧]\n%v\n", oldStatus.Description)
+		fmt.Fprintf(&msgBuilder, "[新]\n%v\n", newStatus.Description)
 	}
 	// 版本
 	if oldStatus.Version != newStatus.Version {
 		msgBuilder.WriteString("\n-----[版本变更]-----\n")
-		msgBuilder.WriteString(fmt.Sprintf("[旧]\n%v\n", oldStatus.Version))
-		msgBuilder.WriteString(fmt.Sprintf("[新]\n%v\n", newStatus.Version))
+		fmt.Fprintf(&msgBuilder, "[旧]\n%v\n", oldStatus.Version)
+		fmt.Fprintf(&msgBuilder, "[新]\n%v\n", newStatus.Version)
 	}
 	// 状态由不可达变为可达，反之
 	if oldStatus.PingDelay == pingDelayUnreachable && newStatus.PingDelay != pingDelayUnreachable {
 		msgBuilder.WriteString("\n-----[Ping延迟]-----\n")
 		msgBuilder.WriteString("[旧]\n超时\n")
-		msgBuilder.WriteString(fmt.Sprintf("[新]\n%v毫秒\n", newStatus.PingDelay))
+		fmt.Fprintf(&msgBuilder, "[新]\n%v毫秒\n", newStatus.PingDelay)
 	}
 	if oldStatus.PingDelay != pingDelayUnreachable && newStatus.PingDelay == pingDelayUnreachable {
 		msgBuilder.WriteString("\n-----[Ping延迟]-----\n")
-		msgBuilder.WriteString(fmt.Sprintf("[旧]\n%v毫秒\n", oldStatus.PingDelay))
+		fmt.Fprintf(&msgBuilder, "[旧]\n%v毫秒\n", oldStatus.PingDelay)
 		msgBuilder.WriteString("[新]\n超时\n")
 	}
 	return msgBuilder.String()

@@ -1441,17 +1441,15 @@ func whirl(cc *context, value ...string) (string, error) {
 // always 一直
 func alwaysDoGif(cc *context, value ...string) (string, error) {
 	_ = value
-	var err error
-	var face []*factory.Factory
 	// name := cc.usrdir + "AlwaysDo.gif"
-	face, err = factory.LoadAllTrueFrames(cc.headimgsdir[0], 500, 500)
+	face, err := factory.LoadAllTrueFrames(cc.headimgsdir[0], 500, 500)
 	if err != nil {
 		// 载入失败尝试载入第一帧
-		face = nil
 		first, err := factory.LoadFirstFrame(cc.headimgsdir[0], 500, 500)
 		if err != nil {
 			return "", err
 		}
+		face = make([]*factory.Factory, 0, 1)
 		face = append(face, factory.NewFactory(first.Image()))
 	}
 	canvas := gg.NewContext(500, 600)

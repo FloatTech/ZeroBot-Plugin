@@ -1,77 +1,70 @@
-linters-settings:
-  errcheck:
-    ignoretests: true
-
-  goimports:
-    local-prefixes: github.com/FloatTech/ZeroBot-Plugin
-
-  forbidigo:
-    # Forbid the following identifiers
-    forbid:
-      - ^fmt\.Errorf$ # consider errors.Errorf in github.com/pkg/errors
-
+version: "2"
+run:
+  go: "1.26"
+  issues-exit-code: 1
+  tests: false
+  timeout: 5m
+output:
+  formats:
+    text:
+      path: stdout
+      print-linter-name: true
+      print-issued-lines: true
 linters:
-  # please, do not use `enable-all`: it's deprecated and will be removed soon.
-  # inverted configuration with `enable-all` and `disable` is not scalable during updates of golangci-lint
-  disable-all: true
-  fast: false
+  default: none
   enable:
+    - asciicheck
     - bodyclose
-    #- depguard
     - dogsled
     - errcheck
-    #- exportloopref
     - exhaustive
-    #- funlen
-    #- goconst
+    - forbidigo
     - gocritic
-    #- gocyclo
-    - gofmt
-    - goimports
     - goprintffuncname
-    #- gosec
-    - gosimple
     - govet
     - ineffassign
-    #- misspell
+    - makezero
     - nolintlint
+    - prealloc
+    - predeclared
+    - revive
     - rowserrcheck
     - staticcheck
-    - stylecheck
-    - typecheck
     - unconvert
     - unparam
     - unused
     - whitespace
-    - prealloc
-    - predeclared
-    - asciicheck
-    - revive
-    - forbidigo
-    - makezero
-
-run:
-  # default concurrency is a available CPU number.
-  # concurrency: 4 # explicitly omit this value to fully utilize available resources.
-  deadline: 5m
-  issues-exit-code: 1
-  tests: false
-  go: '1.26'
-  skip-dirs:
-    - data
-
-# output configuration options
-output:
-  formats:
-   - format: "colored-line-number"
-  print-issued-lines: true
-  print-linter-name: true
-
+  settings:
+    forbidigo:
+      forbid:
+        - pattern: ^fmt\.Errorf$
+  exclusions:
+    generated: lax
+    rules:
+      - path: (.+)\.go$
+        text: Error return value of .((os.)?std(out|err)..*|.*Close|.*Seek|.*Flush|os.Remove(All)?|.*print(f|ln)?|os.(Un)?Setenv). is not check
+      - path: (.+)\.go$
+        text: 'identifier ".*" contain non-ASCII character: U\+.*'
+    paths:
+      - ^data/
+      - third_party$
+      - builtin$
+      - examples$
 issues:
-  # Fix found issues (if it's supported by the linter)
-  fix: true
-  exclude-use-default: false
   uniq-by-line: true
-  exclude:
-    - "Error return value of .((os.)?std(out|err)..*|.*Close|.*Seek|.*Flush|os.Remove(All)?|.*print(f|ln)?|os.(Un)?Setenv). is not check"
-    - 'identifier ".*" contain non-ASCII character: U\+.*'
+  fix: true
+formatters:
+  enable:
+    - gofmt
+    - goimports
+  settings:
+    goimports:
+      local-prefixes:
+        - github.com/FloatTech/ZeroBot-Plugin
+  exclusions:
+    generated: lax
+    paths:
+      - ^data/
+      - third_party$
+      - builtin$
+      - examples$

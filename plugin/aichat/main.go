@@ -58,8 +58,7 @@ func init() {
 			logrus.Infoln("[aichat] skip agent for ctx has not been hooked by agent")
 			return false
 		}
-		if !(ctx.ExtractPlainText() != "" &&
-			(!stor.NoReplyAt() || (stor.NoReplyAt() && !ctx.Event.IsToMe))) {
+		if ctx.ExtractPlainText() == "" || (stor.NoReplyAt() && ctx.Event.IsToMe) {
 			return false
 		}
 		rate := stor.Rate()

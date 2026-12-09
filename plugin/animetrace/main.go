@@ -108,7 +108,7 @@ func processImageRecognition(ctx *zero.Ctx, model string) {
 		base64Str := base64.StdEncoding.EncodeToString(buf.Bytes())
 		var sb strings.Builder
 		value.Get("character").ForEach(func(_, character gjson.Result) bool {
-			sb.WriteString(fmt.Sprintf("《%s》的角色 %s\n", character.Get("work").String(), character.Get("character").String()))
+			fmt.Fprintf(&sb, "《%s》的角色 %s\n", character.Get("work").String(), character.Get("character").String())
 			return true
 		})
 		sk = append(sk, ctxext.FakeSenderForwardNode(ctx, message.Image("base64://"+base64Str), message.Text(sb.String())))

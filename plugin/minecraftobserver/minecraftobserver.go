@@ -123,7 +123,7 @@ func init() {
 		stringBuilder := strings.Builder{}
 		stringBuilder.WriteString("[订阅列表]\n")
 		for _, v := range subList {
-			stringBuilder.WriteString(fmt.Sprintf("服务器地址: %s\n", v.ServerAddr))
+			fmt.Fprintf(&stringBuilder, "服务器地址: %s\n", v.ServerAddr)
 		}
 		if sid := ctx.Send(message.Text(stringBuilder.String())); sid.ID() == 0 {
 			// logrus.Errorln(logPrefix + "Send failed")
@@ -161,18 +161,18 @@ func init() {
 		// 群
 		for k, v := range groupSubMap {
 			stringBuilder := strings.Builder{}
-			stringBuilder.WriteString(fmt.Sprintf("[群 %d]存在以下订阅:\n", k))
+			fmt.Fprintf(&stringBuilder, "[群 %d]存在以下订阅:\n", k)
 			for _, sub := range v {
-				stringBuilder.WriteString(fmt.Sprintf("服务器地址: %s\n", sub.ServerAddr))
+				fmt.Fprintf(&stringBuilder, "服务器地址: %s\n", sub.ServerAddr)
 			}
 			msg = append(msg, message.CustomNode(userName, userID, stringBuilder.String()))
 		}
 		// 个人
 		for k, v := range userSubMap {
 			stringBuilder := strings.Builder{}
-			stringBuilder.WriteString(fmt.Sprintf("[用户 %d]存在以下订阅:\n", k))
+			fmt.Fprintf(&stringBuilder, "[用户 %d]存在以下订阅:\n", k)
 			for _, sub := range v {
-				stringBuilder.WriteString(fmt.Sprintf("服务器地址: %s\n", sub.ServerAddr))
+				fmt.Fprintf(&stringBuilder, "服务器地址: %s\n", sub.ServerAddr)
 			}
 			msg = append(msg, message.CustomNode(userName, userID, stringBuilder.String()))
 		}

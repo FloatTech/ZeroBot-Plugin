@@ -46,10 +46,8 @@ func init() {
 		Handle(func(ctx *zero.Ctx) {
 			swtich := ctx.State["regex_matched"].([]string)[1]
 			option := ctx.State["regex_matched"].([]string)[2]
-			chose := true
-			if swtich == "关闭" {
-				chose = false
-			}
+			chose := swtich != "关闭"
+
 			if option == "歌单" {
 				cfg.API = chose
 			} else {

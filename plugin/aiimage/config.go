@@ -49,8 +49,8 @@ func (sdb *storage) PrintConfig() string {
 	cfg := sdb.getConfig()
 	var builder strings.Builder
 	builder.WriteString("当前AI画图配置:\n")
-	builder.WriteString(fmt.Sprintf("• 密钥: %s\n", cfg.APIKey))
-	builder.WriteString(fmt.Sprintf("• 接口地址: %s\n", cfg.APIURL))
-	builder.WriteString(fmt.Sprintf("• 模型名: %s\n", cfg.ModelName))
+	fmt.Fprintf(&builder, "• 密钥: %s\n", cfg.APIKey)
+	fmt.Fprintf(&builder, "• 接口地址: %s\n", cfg.APIURL)
+	fmt.Fprintf(&builder, "• 模型名: %s\n", cfg.ModelName)
 	return builder.String()
 }

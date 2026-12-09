@@ -335,13 +335,13 @@ func init() {
 				for i := 0; i < maxCount; i++ {
 					// msgs = append(msgs, ctxext.FakeSenderForwardNode(ctx,
 					//	message.Text(fmt.Sprintf("[%d] (Rank:%d/%d)  %dP - %s\n", i, sells[i].ModRank, iteminfo.ModMaxRank, sells[i].Platinum, sells[i].User.IngameName))))
-					sb.WriteString(fmt.Sprintf("[%d] (Rank:%d/%d)  %dP - %s\n", i, sells[i].ModRank, iteminfo.ModMaxRank, sells[i].Platinum, sells[i].User.IngameName))
+					fmt.Fprintf(&sb, "[%d] (Rank:%d/%d)  %dP - %s\n", i, sells[i].ModRank, iteminfo.ModMaxRank, sells[i].Platinum, sells[i].User.IngameName)
 				}
 			} else {
 				for i := 0; i < maxCount; i++ {
 					// msgs = append(msgs, ctxext.FakeSenderForwardNode(ctx,
 					//	message.Text(fmt.Sprintf("[%d] %dP -%s\n", i, sells[i].Platinum, sells[i].User.IngameName))))
-					sb.WriteString(fmt.Sprintf("[%d] %dP -%s\n", i, sells[i].Platinum, sells[i].User.IngameName))
+					fmt.Fprintf(&sb, "[%d] %dP -%s\n", i, sells[i].Platinum, sells[i].User.IngameName)
 				}
 			}
 			msgs = append(msgs, ctxext.FakeSenderForwardNode(ctx, message.Text(&sb)))

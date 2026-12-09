@@ -125,8 +125,8 @@ func (t *Timer) nextWakeTime() (date time.Time) {
 	}
 	logrus.Debugln("[timer] date after s8:", date)
 	if stable&0x4 != 0 && date.Day() != d {
-		switch {
-		case stable*0x1 == 0:
+		switch stable * 0x1 {
+		case 0:
 			date = date.AddDate(0, 1, -1)
 		default:
 			date = date.AddDate(1, 0, -1)
@@ -134,8 +134,8 @@ func (t *Timer) nextWakeTime() (date time.Time) {
 	}
 	logrus.Debugln("[timer] date after s4:", date)
 	if stable&0x2 != 0 && date.Weekday() != w {
-		switch {
-		case stable*0x1 == 0:
+		switch stable * 0x1 {
+		case 0:
 			date = date.AddDate(0, 1, 0)
 		default:
 			date = date.AddDate(1, 0, 0)
