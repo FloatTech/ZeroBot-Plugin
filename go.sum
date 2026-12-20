@@ -14,8 +14,6 @@ github.com/FloatTech/ttl v0.0.0-20250224045156-012b1463287d h1:mUQ/c3wXKsUGa4Sg9
 github.com/FloatTech/ttl v0.0.0-20250224045156-012b1463287d/go.mod h1:fHZFWGquNXuHttu9dUYoKuNbm3dzLETnIOnm1muSfDs=
 github.com/FloatTech/zbpctrl v1.7.1 h1:0yPEmCForhyMbnhTckmjDUFFDZgQp1RjO2bVF4ZVqOs=
 github.com/FloatTech/zbpctrl v1.7.1/go.mod h1:xmM4dSwHA02Gei3ogCRiG+RTrw/7Z69PfrN5NYf8BPE=
-github.com/FloatTech/zbputils v1.7.2-0.20261209135941-20c75fd9ac19 h1:0QqyjWTRekt8cTP2EdFpu6Rrf0TtMEeGfSH97ivxH2Q=
-github.com/FloatTech/zbputils v1.7.2-0.20261209135941-20c75fd9ac19/go.mod h1:m7DKj8byGPslgjbkmazr91Vp0dzGg9J6vmaRYW1ydO8=
 github.com/FloatTech/zbputils v1.7.2-0.20261220114823-9cad7d463fd3 h1:RUxV63lBlPwmVOAHNhx/0yPVm7QXvp70hM6mpfQUkaA=
 github.com/FloatTech/zbputils v1.7.2-0.20261220114823-9cad7d463fd3/go.mod h1:D93TbXIfzTph5Mq7MCYrj+e/SUY7nQPFrhJDVW8xbdE=
 github.com/PuerkitoBio/goquery v1.5.1/go.mod h1:GsLWisAFVj4WgDibEWF4pvYnkVQBpKBKeU+7zCJoLcc=
@@ -67,8 +65,6 @@ github.com/fumiama/deepinfra v0.0.0-20260425085418-d2615e46ea66 h1:tHvzebYMYwPHe
 github.com/fumiama/deepinfra v0.0.0-20260425085418-d2615e46ea66/go.mod h1:uqsWK/GM9OvKV0pXZOQB63rWugBbiXInY8E1JoRKhkg=
 github.com/fumiama/go-base16384 v1.7.1 h1:1P1x6FWRvd7PtbH4idDAGWAjKKcVxggxlROYKRXbw58=
 github.com/fumiama/go-base16384 v1.7.1/go.mod h1:OEn+947GV5gsbTAnyuUW/SrfxJYUdYupSIQXOuGOcXM=
-github.com/fumiama/go-onebot-agent v0.0.0-20261209132353-3cc3702a6347 h1:sAMZd1IcCPH5tPY4D/2WQt2I/ss7g/BUgFY9DCQIfig=
-github.com/fumiama/go-onebot-agent v0.0.0-20261209132353-3cc3702a6347/go.mod h1:3+CA6jImwBTvjKpJKYHshfdaM3uHdWLdi7/kBCONWKk=
 github.com/fumiama/go-onebot-agent v0.0.0-20261220113853-bb5e6d299588 h1:Bgl+9rEMI0DhvmhdnIm0JjcJkoqmOy/4Z2hvB+vzSbs=
 github.com/fumiama/go-onebot-agent v0.0.0-20261220113853-bb5e6d299588/go.mod h1:3+CA6jImwBTvjKpJKYHshfdaM3uHdWLdi7/kBCONWKk=
 github.com/fumiama/go-registry v0.2.7 h1:tLEqgEpsiybQMqBv0dLHm5leia/z1DhajMupwnOHeNs=
