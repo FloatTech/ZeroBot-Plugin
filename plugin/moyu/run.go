@@ -30,7 +30,7 @@ func init() { // 插件主体
 			mu.Lock()
 			defer mu.Unlock()
 			if msg == nil || time.Since(lastupdate) > time.Hour*20 {
-				if registry.Connect() != nil {
+				if reg.Md5 == [16]byte{} {
 					return
 				}
 				msg = message.Message{
@@ -54,7 +54,6 @@ func init() { // 插件主体
 					message.Text("\n"),
 					message.Text("上班是帮老板赚钱，摸鱼是赚老板的钱！最后，祝愿天下所有摸鱼人，都能愉快的渡过每一天…"),
 				}
-				_ = registry.Close()
 				lastupdate = time.Now()
 			}
 			ctx.Send(msg)

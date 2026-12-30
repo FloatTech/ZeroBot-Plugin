@@ -12,7 +12,6 @@ import (
 
 	"github.com/FloatTech/floatbox/binary"
 	"github.com/FloatTech/floatbox/file"
-	"github.com/FloatTech/zbputils/control"
 	"github.com/FloatTech/zbputils/img/text"
 
 	"github.com/RomiChan/syncx"
@@ -443,7 +442,7 @@ func abortGame(room chessRoom, groupCode int64, hint string) (message.Message, e
 
 // getBoardElement 获取棋盘图片的消息内容
 func getBoardElement(groupCode int64) (imgMsg message.Segment, err error) {
-	fontdata, err := file.GetLazyData(text.GNUUnifontFontFile, control.Md5File, true)
+	fontdata, err := file.GetLazyData(text.GNUUnifontFontFile, true)
 	if err != nil {
 		return
 	}

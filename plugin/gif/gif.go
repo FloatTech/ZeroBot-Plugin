@@ -10,7 +10,6 @@ import (
 	"github.com/FloatTech/gg"
 	"github.com/FloatTech/gg/factory"
 	"github.com/FloatTech/gg/fio"
-	"github.com/FloatTech/zbputils/control"
 	"github.com/FloatTech/zbputils/img/text"
 )
 
@@ -1454,7 +1453,7 @@ func alwaysDoGif(cc *context, value ...string) (string, error) {
 	}
 	canvas := gg.NewContext(500, 600)
 	canvas.SetColor(color.Black)
-	data, err := file.GetLazyData(text.BoldFontFile, control.Md5File, true)
+	data, err := file.GetLazyData(text.BoldFontFile, true)
 	if err != nil {
 		return "", err
 	}

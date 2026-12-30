@@ -69,7 +69,7 @@ func init() {
 		nilx, nily := 1.0, 8.0
 		s := []*image.NRGBA{}
 		strlist := strings.Split(txt, "\n")
-		data, err := file.GetLazyData(fnt, control.Md5File, true)
+		data, err := file.GetLazyData(fnt, true)
 		if err != nil {
 			ctx.SendChain(message.Text("ERROR: ", err))
 			return

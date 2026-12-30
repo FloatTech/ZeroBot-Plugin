@@ -15,7 +15,6 @@ import (
 	"github.com/FloatTech/floatbox/math"
 	"github.com/FloatTech/gg"
 	"github.com/FloatTech/gg/factory"
-	"github.com/FloatTech/zbputils/control"
 	"github.com/FloatTech/zbputils/ctxext"
 	"github.com/FloatTech/zbputils/img/text"
 	zero "github.com/wdvxdr1123/ZeroBot"
@@ -199,7 +198,7 @@ func init() {
 }
 
 func drawPackImage(uid int64, equipInfo equip, articles []article) (imagePicByte []byte, err error) {
-	fontdata, err := file.GetLazyData(text.BoldFontFile, control.Md5File, true)
+	fontdata, err := file.GetLazyData(text.BoldFontFile, true)
 	if err != nil {
 		return nil, err
 	}

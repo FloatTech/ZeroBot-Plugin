@@ -395,11 +395,11 @@ func init() {
 			canvas.SetRGB(1, 1, 1) // 白色
 			canvas.Clear()
 			/***********下载字体，可以注销掉***********/
-			boldfd, err := file.GetLazyData(text.BoldFontFile, control.Md5File, true)
+			boldfd, err := file.GetLazyData(text.BoldFontFile, true)
 			if err != nil {
 				ctx.SendChain(message.Text(serviceErr, err))
 			}
-			fd, err := file.GetLazyData(text.FontFile, control.Md5File, true)
+			fd, err := file.GetLazyData(text.FontFile, true)
 			if err != nil {
 				ctx.SendChain(message.Text(serviceErr, err))
 			}

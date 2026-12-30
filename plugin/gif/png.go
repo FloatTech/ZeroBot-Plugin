@@ -12,7 +12,6 @@ import (
 	"github.com/FloatTech/gg"
 	"github.com/FloatTech/gg/factory"
 	"github.com/FloatTech/gg/fio"
-	"github.com/FloatTech/zbputils/control"
 	"github.com/FloatTech/zbputils/img/text"
 )
 
@@ -278,7 +277,7 @@ func anyasuki(cc *context, args ...string) (string, error) {
 	canvas.DrawImage(factory.Size(face, 347, 267).Image(), 82, 53)
 	canvas.DrawImage(back, 0, 0)
 	canvas.SetColor(color.Black)
-	data, err := file.GetLazyData(text.BoldFontFile, control.Md5File, true)
+	data, err := file.GetLazyData(text.BoldFontFile, true)
 	if err != nil {
 		return "", err
 	}
@@ -324,7 +323,7 @@ func alwaysLike(cc *context, args ...string) (string, error) {
 	canvas.DrawImage(back, 0, 0)
 	canvas.DrawImage(factory.Size(face, 380, 380).Image(), 44, 74)
 	canvas.SetColor(color.Black)
-	data, err := file.GetLazyData(text.BoldFontFile, control.Md5File, true)
+	data, err := file.GetLazyData(text.BoldFontFile, true)
 	if err != nil {
 		return "", err
 	}
@@ -438,7 +437,7 @@ func universal(cc *context, args ...string) (string, error) {
 	canvas := gg.NewContext(500, 550)
 	canvas.DrawImage(factory.Size(face, 500, 500).Image(), 0, 0)
 	canvas.SetColor(color.Black)
-	data, err := file.GetLazyData(text.BoldFontFile, control.Md5File, true)
+	data, err := file.GetLazyData(text.BoldFontFile, true)
 	if err != nil {
 		return "", err
 	}
@@ -489,7 +488,7 @@ func interview(cc *context, args ...string) (string, error) {
 	canvas.DrawImage(huaji, 376, 50)
 	canvas.DrawImage(microphone, 300, 50)
 	canvas.SetColor(color.Black)
-	data, err := file.GetLazyData(text.BoldFontFile, control.Md5File, true)
+	data, err := file.GetLazyData(text.BoldFontFile, true)
 	if err != nil {
 		return "", err
 	}
@@ -647,7 +646,7 @@ func playGame(cc *context, args ...string) (string, error) {
 	canvas.DrawImage(factory.Rotate(face, 10, 225, 160).Image(), 161, 117)
 	canvas.DrawImage(back, 0, 0)
 	canvas.SetColor(color.Black)
-	data, err := file.GetLazyData(text.BoldFontFile, control.Md5File, true)
+	data, err := file.GetLazyData(text.BoldFontFile, true)
 	if err != nil {
 		return "", err
 	}
@@ -777,7 +776,7 @@ func safeSense(cc *context, args ...string) (string, error) {
 	canvas.DrawImage(back, 0, 0)
 	canvas.DrawImage(factory.Size(face, 215, 343).Image(), 215, 135)
 	canvas.SetColor(color.Black)
-	data, err := file.GetLazyData(text.BoldFontFile, control.Md5File, true)
+	data, err := file.GetLazyData(text.BoldFontFile, true)
 	if err != nil {
 		return "", err
 	}
@@ -939,7 +938,7 @@ func makeFriend(cc *context, args ...string) (string, error) {
 	canvas.DrawImage(factory.Rotate(face, 9, 55, 55).Image(), 836, 722)
 	canvas.DrawImage(back, 0, 0)
 	canvas.SetColor(color.White)
-	data, err := file.GetLazyData(text.BoldFontFile, control.Md5File, true)
+	data, err := file.GetLazyData(text.BoldFontFile, true)
 	if err != nil {
 		return "", err
 	}
@@ -1018,7 +1017,7 @@ func coupon(cc *context, args ...string) (string, error) {
 	canvas.Rotate(gg.Radians(-22))
 	canvas.DrawImage(factory.Size(face, 60, 60).Image(), 100, 163)
 	canvas.SetColor(color.Black)
-	data, err := file.GetLazyData(text.BoldFontFile, control.Md5File, true)
+	data, err := file.GetLazyData(text.BoldFontFile, true)
 	if err != nil {
 		return "", err
 	}
@@ -1177,7 +1176,7 @@ func youer(cc *context, args ...string) (string, error) {
 	canvas.DrawImage(back, 0, 0)
 	canvas.DrawImage(factory.Size(tou, 350, 350).Image(), 55, 165)
 	canvas.SetColor(color.Black)
-	data, err := file.GetLazyData(text.BoldFontFile, control.Md5File, true)
+	data, err := file.GetLazyData(text.BoldFontFile, true)
 	if err != nil {
 		return "", err
 	}
@@ -1224,7 +1223,7 @@ func xiaotianshi(cc *context, args ...string) (string, error) {
 	canvas.DrawImage(back, 0, 0)
 	canvas.DrawImage(factory.Size(face, 480, 480).Image(), 20, 80)
 	canvas.SetColor(color.Black)
-	data, err := file.GetLazyData(text.BoldFontFile, control.Md5File, true)
+	data, err := file.GetLazyData(text.BoldFontFile, true)
 	if err != nil {
 		return "", err
 	}
@@ -1328,7 +1327,7 @@ func van(cc *context, args ...string) (string, error) {
 	canvas.DrawImage(back, 0, 0)
 	canvas.DrawImage(factory.Size(face, 480, 480).Image(), 20, 80)
 	canvas.SetColor(color.Black)
-	data, err := file.GetLazyData(text.BoldFontFile, control.Md5File, true)
+	data, err := file.GetLazyData(text.BoldFontFile, true)
 	if err != nil {
 		return "", err
 	}
@@ -1489,7 +1488,7 @@ func mengbi(cc *context, args ...string) (string, error) {
 	canvas.DrawImage(factory.Size(face, 100, 100).Image(), 392, 460)
 	canvas.DrawImage(factory.Size(face, 100, 100).Image(), 606, 443)
 	canvas.SetColor(color.Black)
-	data, err := file.GetLazyData(text.BoldFontFile, control.Md5File, true)
+	data, err := file.GetLazyData(text.BoldFontFile, true)
 	if err != nil {
 		return "", err
 	}

@@ -3,6 +3,7 @@ package kanban
 
 import (
 	"fmt"
+	"os"
 
 	"github.com/FloatTech/zbputils/control"
 	"github.com/fumiama/go-registry"
@@ -12,11 +13,15 @@ import (
 
 //go:generate go run github.com/FloatTech/ZeroBot-Plugin/kanban/gen
 
+var reg registry.Storage
+
 func init() {
+	data, err := os.ReadFile(control.Md5File)
+	if err == nil {
+		reg, _ = registry.NewStorage(data)
+	}
 	PrintBanner()
 }
-
-var reg = registry.NewRegReader("reilia.fumiama.top:32664", control.Md5File, "fumiama")
 
 // PrintBanner ...
 func PrintBanner() {
@@ -31,11 +36,9 @@ func PrintBanner() {
 
 // Kanban ...
 func Kanban() string {
-	err := reg.Connect()
-	if err != nil {
-		return err.Error()
+	if reg.Md5 == [16]byte{} {
+		return ""
 	}
-	defer reg.Close()
 	text, err := reg.Get("ZeroBot-Plugin/kanban")
 	if err != nil {
 		return err.Error()

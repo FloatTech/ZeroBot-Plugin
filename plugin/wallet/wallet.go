@@ -84,7 +84,7 @@ func init() {
 			} else if len(st) > 10 {
 				st = st[:10]
 			}
-			_, err = file.GetLazyData(text.FontFile, control.Md5File, true)
+			_, err = file.GetLazyData(text.FontFile, true)
 			if err != nil {
 				ctx.SendChain(message.Text("ERROR: ", err))
 				return

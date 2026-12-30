@@ -13,7 +13,6 @@ import (
 	"github.com/FloatTech/floatbox/web"
 	"github.com/FloatTech/gg"
 	"github.com/FloatTech/gg/factory"
-	"github.com/FloatTech/zbputils/control"
 	"github.com/FloatTech/zbputils/img/text" // jpg png gif
 	_ "golang.org/x/image/webp"              // webp
 )
@@ -81,11 +80,11 @@ func tagurl(name, u string) (im image.Image, st *sorttags, err error) {
 	st = newsorttags(tags)
 	sort.Sort(st)
 
-	boldfd, err := file.GetLazyData(text.BoldFontFile, control.Md5File, true)
+	boldfd, err := file.GetLazyData(text.BoldFontFile, true)
 	if err != nil {
 		return
 	}
-	consfd, err := file.GetLazyData(text.ConsolasFontFile, control.Md5File, true)
+	consfd, err := file.GetLazyData(text.ConsolasFontFile, true)
 	if err != nil {
 		return
 	}

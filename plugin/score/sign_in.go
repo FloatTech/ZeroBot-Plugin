@@ -213,7 +213,7 @@ func init() {
 				ctx.SendChain(message.Text("ERROR: 目前还没有人签到过"))
 				return
 			}
-			_, err = file.GetLazyData(text.FontFile, control.Md5File, true)
+			_, err = file.GetLazyData(text.FontFile, true)
 			if err != nil {
 				ctx.SendChain(message.Text("ERROR: ", err))
 				return

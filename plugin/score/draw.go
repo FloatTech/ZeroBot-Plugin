@@ -17,7 +17,6 @@ import (
 	"github.com/FloatTech/gg/factory"
 	"github.com/FloatTech/gg/fio"
 	"github.com/FloatTech/rendercard"
-	"github.com/FloatTech/zbputils/control"
 	"github.com/FloatTech/zbputils/img/text"
 	"github.com/disintegration/imaging"
 
@@ -67,7 +66,7 @@ func drawScore16(a *scdata) (image.Image, error) {
 	canvas.DrawImage(avatarf.Circle(0).Image(), 120, 120)
 	// draw info(name,coin,etc)
 	canvas.SetRGB255(0, 0, 0)
-	data, err := file.GetLazyData(text.BoldFontFile, control.Md5File, true)
+	data, err := file.GetLazyData(text.BoldFontFile, true)
 	if err != nil {
 		return nil, err
 	}
@@ -78,7 +77,7 @@ func drawScore16(a *scdata) (image.Image, error) {
 	canvas.DrawStringWrapped(a.nickname, 350, 180, 0.5, 0.5, 0.5, 0.5, gg.AlignLeft)
 	canvas.Fill()
 	// main draw
-	data, err = file.GetLazyData(text.FontFile, control.Md5File, true)
+	data, err = file.GetLazyData(text.FontFile, true)
 	if err != nil {
 		return nil, err
 	}
@@ -146,7 +145,7 @@ func drawScore15(a *scdata) (image.Image, error) {
 	canvas.DrawImage(back, 0, 0)
 	monthWord := time.Now().Format("01/02")
 	hourWord := getHourWord(time.Now())
-	_, err = file.GetLazyData(text.BoldFontFile, control.Md5File, true)
+	_, err = file.GetLazyData(text.BoldFontFile, true)
 	if err != nil {
 		return nil, err
 	}
@@ -156,7 +155,7 @@ func drawScore15(a *scdata) (image.Image, error) {
 	canvas.SetRGB(0, 0, 0)
 	canvas.DrawString(hourWord, float64(back.Bounds().Size().X)*0.1, float64(back.Bounds().Size().Y)*1.2)
 	canvas.DrawString(monthWord, float64(back.Bounds().Size().X)*0.6, float64(back.Bounds().Size().Y)*1.2)
-	_, err = file.GetLazyData(text.FontFile, control.Md5File, true)
+	_, err = file.GetLazyData(text.FontFile, true)
 	if err != nil {
 		return nil, err
 	}
@@ -220,7 +219,7 @@ func drawScore17(a *scdata) (image.Image, error) {
 	// draw info(name, coin, etc)
 	hourWord := getHourWord(time.Now())
 	canvas.SetRGB255(0, 0, 0)
-	data, err := file.GetLazyData(text.MaokenFontFile, control.Md5File, true)
+	data, err := file.GetLazyData(text.MaokenFontFile, true)
 	if err != nil {
 		return nil, err
 	}
@@ -278,7 +277,7 @@ func drawScore17(a *scdata) (image.Image, error) {
 }
 
 func drawScore17b2(a *scdata) (img image.Image, err error) {
-	fontdata, err := file.GetLazyData(text.GlowSansFontFile, control.Md5File, false)
+	fontdata, err := file.GetLazyData(text.GlowSansFontFile, false)
 	if err != nil {
 		return
 	}

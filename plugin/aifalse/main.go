@@ -193,7 +193,7 @@ func drawstatus(m *ctrl.Control[*zero.Ctx], uid int64, botname string, botrunsta
 	}
 	avatarf := factory.Size(avatar, 200, 200)
 
-	fontbyte, err := file.GetLazyData(text.GlowSansFontFile, control.Md5File, true)
+	fontbyte, err := file.GetLazyData(text.GlowSansFontFile, true)
 	if err != nil {
 		return
 	}

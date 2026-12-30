@@ -95,7 +95,7 @@ var (
 				return false
 			}
 			// 下载字体
-			data, err := file.GetLazyData(text.BoldFontFile, control.Md5File, true)
+			data, err := file.GetLazyData(text.BoldFontFile, true)
 			if err != nil {
 				ctx.SendChain(message.Text("ERROR: 加载字体时发生错误.\n", err))
 				return false

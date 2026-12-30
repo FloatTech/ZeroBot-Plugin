@@ -2,62 +2,59 @@ package moyu
 
 import (
 	"fmt"
+	"os"
 	"testing"
 	"time"
 
-	reg "github.com/fumiama/go-registry"
+	"github.com/FloatTech/zbputils/control"
 )
 
-var sr = reg.NewRegedit("reilia.fumiama.top:32664", "", "fumiama", "--")
-
 func TestGetHoliday(t *testing.T) {
-	registry.Connect()
 	h := GetHoliday("元旦")
-	registry.Close()
 	t.Fatal(h)
 }
 
 func TestSetHoliday(t *testing.T) {
-	err := sr.Connect()
+	err := SetHoliday("元旦", 3, 2027, 1, 1)
+	if err != nil {
+		t.Fatal(err)
+	}
+	err = SetHoliday("春节", 9, 2027, 2, 5)
+	if err != nil {
+		t.Fatal(err)
+	}
+	err = SetHoliday("清明节", 3, 2027, 4, 3)
+	if err != nil {
+		t.Fatal(err)
+	}
+	err = SetHoliday("劳动节", 5, 2027, 5, 1)
+	if err != nil {
+		t.Fatal(err)
+	}
+	err = SetHoliday("端午节", 1, 2027, 6, 9)
+	if err != nil {
+		t.Fatal(err)
+	}
+	err = SetHoliday("中秋节", 1, 2027, 9, 15)
+	if err != nil {
+		t.Fatal(err)
+	}
+	err = SetHoliday("国庆节", 8, 2027, 10, 1)
 	if err != nil {
 		t.Fatal(err)
 	}
 
-	err = SetHoliday("元旦", 1, 2025, 1, 1)
-	if err != nil {
-		t.Fatal(err)
-	}
-	err = SetHoliday("春节", 7, 2025, 1, 29)
-	if err != nil {
-		t.Fatal(err)
-	}
-	err = SetHoliday("清明节", 1, 2025, 4, 4)
-	if err != nil {
-		t.Fatal(err)
-	}
-	err = SetHoliday("劳动节", 1, 2025, 5, 1)
-	if err != nil {
-		t.Fatal(err)
-	}
-	err = SetHoliday("端午节", 3, 2024, 6, 8)
-	if err != nil {
-		t.Fatal(err)
-	}
-	err = SetHoliday("中秋节", 3, 2024, 9, 15)
-	if err != nil {
-		t.Fatal(err)
-	}
-	err = SetHoliday("国庆节", 7, 2024, 10, 1)
+	data, err := reg.Cat()
 	if err != nil {
 		t.Fatal(err)
 	}
 
-	err = sr.Close()
+	err = os.WriteFile(control.Md5File, data, 0644)
 	if err != nil {
 		t.Fatal(err)
 	}
 }
 
 func SetHoliday(name string, dur, year int, month time.Month, day int) error {
-	return sr.Set("holiday/"+name, fmt.Sprintf("%d_%d_%d_%d", dur, year, month, day))
+	return reg.Set("holiday/"+name, fmt.Sprintf("%d_%d_%d_%d", dur, year, month, day))
 }

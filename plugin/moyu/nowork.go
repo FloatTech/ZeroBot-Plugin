@@ -2,10 +2,12 @@ package moyu
 
 import (
 	"fmt"
+	"os"
 	"strconv"
 	"time"
 
-	reg "github.com/fumiama/go-registry"
+	"github.com/FloatTech/zbputils/control"
+	"github.com/fumiama/go-registry"
 	"github.com/sirupsen/logrus"
 )
 
@@ -21,14 +23,21 @@ func NewHoliday(name string, dur, year int, month time.Month, day int) *Holiday 
 	return &Holiday{name: name, date: time.Date(year, month, day, 0, 0, 0, 0, time.Local), dur: time.Duration(dur) * time.Hour * 24}
 }
 
-var registry = reg.NewRegReader("reilia.fumiama.top:32664", "", "fumiama")
+var reg registry.Storage
+
+func init() {
+	data, err := os.ReadFile(control.Md5File)
+	if err == nil {
+		reg, _ = registry.NewStorage(data)
+	}
+}
 
 // GetHoliday 从 reg 服务器获取节日
 func GetHoliday(name string) *Holiday {
 	var dur, year int
 	var month time.Month
 	var day int
-	ret, err := registry.Get("holiday/" + name)
+	ret, err := reg.Get("holiday/" + name)
 	if err != nil {
 		return NewHoliday(name+err.Error(), 0, 0, 0, 0)
 	}

@@ -231,7 +231,7 @@ func init() {
 				if !group.TextAudit || elem.Data["text"] == "" {
 					continue
 				}
-				bdres, err = parse2BaiduRes(bdcli.TextCensor(elem.Data["text"]))
+				bdres, err = parse2BaiduRes(bdcli.TextCensor(elem.Data["text"], nil))
 				if err != nil {
 					continue
 				}
@@ -245,7 +245,7 @@ func init() {
 	engine.OnPrefix("^文本检测", hasinit).SetBlock(false).
 		Handle(func(ctx *zero.Ctx) {
 			args := ctx.ExtractPlainText()
-			res := bdcli.TextCensor(args)
+			res := bdcli.TextCensor(args, nil)
 			bdres, err := parse2BaiduRes(res)
 			if err != nil {
 				ctx.SendChain(message.Text("ERROR: ", bdres.ErrorMsg, "(", bdres.ErrorCode, ")"))

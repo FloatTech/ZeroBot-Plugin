@@ -89,7 +89,7 @@ func init() {
 		})
 	en.OnFullMatchGroup([]string{"运势", "抽签"}, fcext.DoOnceOnSuccess(
 		func(ctx *zero.Ctx) bool {
-			data, err := file.GetLazyData(omikujson, control.Md5File, false)
+			data, err := file.GetLazyData(omikujson, false)
 			if err != nil {
 				ctx.SendChain(message.Text("ERROR: ", err))
 				return false
@@ -100,7 +100,7 @@ func init() {
 				return false
 			}
 			if fontdata == nil {
-				fontdata, err = file.GetLazyData("data/Font/sakura.ttf", control.Md5File, true)
+				fontdata, err = file.GetLazyData("data/Font/sakura.ttf", true)
 				if err != nil {
 					ctx.SendChain(message.Text("ERROR: ", err))
 					return false
@@ -127,7 +127,7 @@ func init() {
 			}
 			// 检查背景图片是否存在
 			zipfile := images + kind + ".zip"
-			_, err := file.GetLazyData(zipfile, control.Md5File, false)
+			_, err := file.GetLazyData(zipfile, false)
 			if err != nil {
 				ctx.SendChain(message.Text("ERROR: ", err))
 				return

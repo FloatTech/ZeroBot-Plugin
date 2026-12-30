@@ -86,7 +86,7 @@ func init() {
 				}(i)
 			}
 			wg.Wait()
-			fontbyte, err := file.GetLazyData(text.GlowSansFontFile, control.Md5File, true)
+			fontbyte, err := file.GetLazyData(text.GlowSansFontFile, true)
 			if err != nil {
 				ctx.SendChain(message.Text("ERROR: ", err))
 				return

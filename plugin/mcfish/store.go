@@ -13,7 +13,6 @@ import (
 	"github.com/FloatTech/floatbox/math"
 	"github.com/FloatTech/gg"
 	"github.com/FloatTech/gg/factory"
-	"github.com/FloatTech/zbputils/control"
 	"github.com/FloatTech/zbputils/img/text"
 	"github.com/sirupsen/logrus"
 	zero "github.com/wdvxdr1123/ZeroBot"
@@ -661,7 +660,7 @@ func init() {
 }
 
 func drawStroeEmptyImage() (picImage image.Image, err error) {
-	fontdata, err := file.GetLazyData(text.BoldFontFile, control.Md5File, true)
+	fontdata, err := file.GetLazyData(text.BoldFontFile, true)
 	if err != nil {
 		return nil, err
 	}
@@ -695,7 +694,7 @@ func drawStroeEmptyImage() (picImage image.Image, err error) {
 }
 
 func drawStroeInfoImage(stroeInfo []store) (picImage image.Image, err error) {
-	fontdata, err := file.GetLazyData(text.BoldFontFile, control.Md5File, true)
+	fontdata, err := file.GetLazyData(text.BoldFontFile, true)
 	if err != nil {
 		return nil, err
 	}

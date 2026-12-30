@@ -42,7 +42,7 @@ func init() {
 		PublicDataFolder: "WordCount",
 	})
 	cachePath := engine.DataFolder() + "cache/"
-	dat, err := file.GetLazyData("data/Chat/dict.txt", control.Md5File, true)
+	dat, err := file.GetLazyData("data/Chat/dict.txt", true)
 	if err != nil {
 		panic(err)
 	}
@@ -69,7 +69,7 @@ func init() {
 		return true
 	})).Limit(ctxext.LimitByUser).SetBlock(true).
 		Handle(func(ctx *zero.Ctx) {
-			_, err := file.GetLazyData(text.FontFile, control.Md5File, true)
+			_, err := file.GetLazyData(text.FontFile, true)
 			if err != nil {
 				ctx.SendChain(message.Text("ERROR: ", err))
 				return

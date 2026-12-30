@@ -10,13 +10,12 @@ import (
 	"github.com/FloatTech/AnimeAPI/niu"
 	"github.com/FloatTech/floatbox/file"
 	"github.com/FloatTech/rendercard"
-	"github.com/FloatTech/zbputils/control"
 	"github.com/FloatTech/zbputils/img/text"
 	zero "github.com/wdvxdr1123/ZeroBot"
 )
 
 func processRankingImg(allUsers niu.BaseInfos, ctx *zero.Ctx, t bool) ([]byte, error) {
-	fontByte, err := file.GetLazyData(text.GlowSansFontFile, control.Md5File, true)
+	fontByte, err := file.GetLazyData(text.GlowSansFontFile, true)
 	if err != nil {
 		return nil, err
 	}
