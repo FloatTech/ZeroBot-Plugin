@@ -5,13 +5,13 @@ go 1.26.1
 require (
 	github.com/Baidu-AIP/golang-sdk v1.4.0
 	github.com/FloatTech/AnimeAPI v1.7.1-0.20261230085716-a27b831c4b86
-	github.com/FloatTech/floatbox v0.0.0-20261230082008-076855433e6a
+	github.com/FloatTech/floatbox v0.0.0-20261231063526-7e474f550c27
 	github.com/FloatTech/gg v1.1.4-0.20260404155637-671db2feeebb
 	github.com/FloatTech/rendercard v0.2.4-0.20260404155919-1fede0bcd22b
 	github.com/FloatTech/sqlite v1.7.2
 	github.com/FloatTech/ttl v0.0.0-20260412050038-bd89b9d66fcd
 	github.com/FloatTech/zbpctrl v1.7.1
-	github.com/FloatTech/zbputils v1.7.2-0.20261230082520-1e690020c82e
+	github.com/FloatTech/zbputils v1.7.2-0.20261231064545-8f9e283de940
 	github.com/RomiChan/syncx v0.0.0-20240418144900-b7402ffdebc7
 	github.com/RomiChan/websocket v1.4.3-0.20251002072000-d3eb41798438
 	github.com/Tnze/go-mc v1.20.2
@@ -26,7 +26,6 @@ require (
 	github.com/fumiama/go-onebot-agent v0.0.0-20261220113853-bb5e6d299588
 	github.com/fumiama/go-registry v0.3.0
 	github.com/fumiama/gotracemoe v0.0.3
-	github.com/fumiama/imgsz v0.0.4
 	github.com/fumiama/jieba v0.0.0-20260103160001-5c1e948fb8d5
 	github.com/fumiama/slowdo v0.0.0-20241001074058-27c4fe5259a4
 	github.com/fumiama/unibase2n v0.0.0-20240530074540-ec743fd5a6d6
@@ -65,6 +64,7 @@ require (
 	github.com/fumiama/go-simple-protobuf v0.2.0 // indirect
 	github.com/fumiama/gofastTEA v0.1.3 // indirect
 	github.com/fumiama/gozel v0.0.0-20260329105205-a95fde52433a // indirect
+	github.com/fumiama/imgsz v0.0.4 // indirect
 	github.com/fumiama/orbyte v0.0.0-20251002065953-3bb358367eb5 // indirect
 	github.com/fumiama/terasu v1.1.0 // indirect
 	github.com/gabriel-vasile/mimetype v1.4.16 // indirect

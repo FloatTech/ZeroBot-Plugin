@@ -57,9 +57,14 @@ jobs:
           ./testbin > output.log 2>&1 &
           PID=$!
           FOUND=false
+          EXITED=false
           for i in $(seq 1 600); do
             if grep -q '\[ws\] 连接到Websocket服务器' output.log 2>/dev/null; then
               FOUND=true
+              break
+            fi
+            if ! kill -0 $PID 2>/dev/null; then
+              EXITED=true
               break
             fi
             sleep 1
@@ -73,6 +78,9 @@ jobs:
           if [ "$FOUND" = true ]; then
             echo "Success: Found target output"
             exit 0
+          elif [ "$EXITED" = true ]; then
+            echo "Failure: Program exited before finding target output"
+            exit 1
           else
             echo "Failure: Timeout after 600s without finding target output"
             exit 1
@@ -86,6 +94,7 @@ jobs:
           $env:DEBUG_MODE = "1"
           $proc = Start-Process -FilePath ".\testbin.exe" -NoNewWindow -PassThru -RedirectStandardOutput "$logFile" -RedirectStandardError (Join-Path $PWD "stderr.log")
           $found = $false
+          $exited = $false
           for ($i = 0; $i -lt 600; $i++) {
             Start-Sleep -Seconds 1
             try {
@@ -101,6 +110,13 @@ jobs:
               }
               if ($content -match '\[ws\] 连接到Websocket服务器') {
                 $found = $true
+                break
+              }
+            } catch {}
+            try {
+              $proc.Refresh()
+              if ($proc.HasExited) {
+                $exited = $true
                 break
               }
             } catch {}
@@ -124,6 +140,9 @@ jobs:
           if ($found) {
             Write-Host "Success: Found target output"
             exit 0
+          } elseif ($exited) {
+            Write-Host "Failure: Program exited before finding target output"
+            exit 1
           } else {
             Write-Host "Failure: Timeout after 600s without finding target output"
             exit 1

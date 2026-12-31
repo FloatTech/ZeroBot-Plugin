@@ -2,8 +2,8 @@ github.com/Baidu-AIP/golang-sdk v1.4.0 h1:wSuRASzGa+RvyV4ezSkya7flUKeTfrfEhn8o3D
 github.com/Baidu-AIP/golang-sdk v1.4.0/go.mod h1:bXnGw7xPeKt8aF7UCELKrV6UZ/46spItONK1RQBQj1Y=
 github.com/FloatTech/AnimeAPI v1.7.1-0.20261230085716-a27b831c4b86 h1:zHrQr7HAkKDxrVliF0ap+tKHr/ktTY0epiahJwfvVQs=
 github.com/FloatTech/AnimeAPI v1.7.1-0.20261230085716-a27b831c4b86/go.mod h1:y4Z3OZaC1elBGd0iUYahvG+WgJz84b2v7Qnm+79jpJ4=
-github.com/FloatTech/floatbox v0.0.0-20261230082008-076855433e6a h1:pmH0cjyrtVKnIeWhMdBAnvr3Q13YyebIXD6dptpOlWU=
-github.com/FloatTech/floatbox v0.0.0-20261230082008-076855433e6a/go.mod h1:/5IJ6AFJiKzV5OcOMOJhKJqtIygpOG9aGLqPG4FN2vw=
+github.com/FloatTech/floatbox v0.0.0-20261231063526-7e474f550c27 h1:QN8i0ffKWhFsQsj22JlttjipR20rHgTid0dXgYKVckY=
+github.com/FloatTech/floatbox v0.0.0-20261231063526-7e474f550c27/go.mod h1:/5IJ6AFJiKzV5OcOMOJhKJqtIygpOG9aGLqPG4FN2vw=
 github.com/FloatTech/gg v1.1.4-0.20260404155637-671db2feeebb h1:9CxMctre5XIsFHNQTzZvdg5kLub5QZEsrV6E5rSKKfs=
 github.com/FloatTech/gg v1.1.4-0.20260404155637-671db2feeebb/go.mod h1:nweVlCnDkEXFVRq6t8gkzoUgD5uVI/5yAjBFfQDdE3Y=
 github.com/FloatTech/rendercard v0.2.4-0.20260404155919-1fede0bcd22b h1:xo68n707/B8tdsqQz3FB5YaBXd/X5FUeQqUgXKdtOPU=
@@ -14,8 +14,8 @@ github.com/FloatTech/ttl v0.0.0-20260412050038-bd89b9d66fcd h1:Dt86dtJ5hPFvDIA8c
 github.com/FloatTech/ttl v0.0.0-20260412050038-bd89b9d66fcd/go.mod h1:fHZFWGquNXuHttu9dUYoKuNbm3dzLETnIOnm1muSfDs=
 github.com/FloatTech/zbpctrl v1.7.1 h1:0yPEmCForhyMbnhTckmjDUFFDZgQp1RjO2bVF4ZVqOs=
 github.com/FloatTech/zbpctrl v1.7.1/go.mod h1:xmM4dSwHA02Gei3ogCRiG+RTrw/7Z69PfrN5NYf8BPE=
-github.com/FloatTech/zbputils v1.7.2-0.20261230082520-1e690020c82e h1:1DjP0sCYQrlkPH9ds26Sgm26XXnkIsR3ZWfre+bFcYc=
-github.com/FloatTech/zbputils v1.7.2-0.20261230082520-1e690020c82e/go.mod h1:I7yhVNz3EOdi73rQvRfbAl0TStP65Kot7VCvNkvAx2A=
+github.com/FloatTech/zbputils v1.7.2-0.20261231064545-8f9e283de940 h1:2N4o4l4Iks2uV+nAPjDSuzl/xclt8+kAiYNEh5zeF4U=
+github.com/FloatTech/zbputils v1.7.2-0.20261231064545-8f9e283de940/go.mod h1:SBVxj4ExXyCnzmKmXTzbK4lHby4QJQGq42gDgIObmJU=
 github.com/PuerkitoBio/goquery v1.5.1/go.mod h1:GsLWisAFVj4WgDibEWF4pvYnkVQBpKBKeU+7zCJoLcc=
 github.com/RomiChan/syncx v0.0.0-20240418144900-b7402ffdebc7 h1:S/ferNiehVjNaBMNNBxUjLtVmP/YWD6Yh79RfPv4ehU=
 github.com/RomiChan/syncx v0.0.0-20240418144900-b7402ffdebc7/go.mod h1:vD7Ra3Q9onRtojoY5sMCLQ7JBgjUsrXDnDKyFxqpf9w=
